@@ -10,6 +10,11 @@ class FtApiClient(private val client: HttpClient) {
     suspend fun getUser(login: String): User {
         val response: HttpResponse = client.get("v2/users/$login")
 
-        return response.body<User>()
+        return response.body()
+    }
+    suspend fun getMe(): User {
+        val response: HttpResponse = client.get("v2/me")
+
+        return response.body()
     }
 }
